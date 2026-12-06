@@ -1,0 +1,14 @@
+allowed_types:
+  - Laptop
+  - Monitor
+  - Printer
+  - Workstation
+  - Server
+allowed_manufacturers:
+  - Dell
+  - Lenovo
+  - HP
+  - Apple
+  - HPE
+mode: tolerant
+min_value: 0.0

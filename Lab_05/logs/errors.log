@@ -1,0 +1,5 @@
+2026-12-06 20:50:27,007 [ERROR] Рядок 4: Порожній inventory_number | cause=None
+2026-12-06 20:50:27,007 [ERROR] Рядок 5: Недозволений тип 'Tablet' для INV-5003 | cause=None
+2026-12-06 20:50:27,007 [ERROR] Рядок 6: Нечислова вартість 'bad_price' для INV-5004 | cause=ValueError("could not convert string to float: 'bad_price'")
+2026-12-06 20:50:27,007 [ERROR] Рядок 7: Вартість -100.0 < 0.0 для INV-5005 | cause=None
+2026-12-06 20:50:27,007 [ERROR] Рядок 4: Порожній inventory_number | cause=None

@@ -1,0 +1,30 @@
+[
+  {
+    "inventory_number": "INV-5001",
+    "type": "Laptop",
+    "manufacturer": "Lenovo",
+    "model": "ThinkPad X1",
+    "value": 62500.0
+  },
+  {
+    "inventory_number": "INV-5002",
+    "type": "Monitor",
+    "manufacturer": "Dell",
+    "model": "U2723QE",
+    "value": 24800.0
+  },
+  {
+    "inventory_number": "INV-5006",
+    "type": "Server",
+    "manufacturer": "HPE",
+    "model": "ProLiant DL380",
+    "value": 185000.0
+  },
+  {
+    "inventory_number": "INV-5007",
+    "type": "Printer",
+    "manufacturer": "HP",
+    "model": "Color LaserJet Pro",
+    "value": 21500.0
+  }
+]

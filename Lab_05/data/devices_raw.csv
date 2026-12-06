@@ -1,0 +1,9 @@
+inventory_number,type,manufacturer,model,value
+INV-5001,Laptop,Lenovo,ThinkPad X1,62500.00
+INV-5002,Monitor,Dell,U2723QE,24800.00
+,Printer,HP,LaserJet M404,14200.00
+INV-5003,Tablet,UnknownBrand,Tab 10,12000.00
+INV-5004,Workstation,Dell,Precision 3660,bad_price
+INV-5005,Laptop,Apple,MacBook Pro 14,-100.00
+INV-5006,Server,HPE,ProLiant DL380,185000.00
+INV-5007,Printer,HP,Color LaserJet Pro,21500.00
