@@ -1,0 +1,11 @@
+inventory_number,type,manufacturer,model,cost
+INV-2001,Laptop,Lenovo,ThinkPad T14,48500.00
+INV-2002,Monitor,Dell,U2723QE,24800.00
+,Printer,HP,LaserJet M404,14200.00
+INV-2003,Workstation,Dell,Precision 3660,89400.00
+INV-2004,Laptop,Apple,MacBook Pro 14,94500.00
+INV-2005,Printer,HP,Color LaserJet,not_a_number
+INV-2006,Laptop,Dell,Latitude 5540,42000.00
+INV-2007,Monitor,LG,27UP850,-500.00
+INV-2008,Server,HPE,ProLiant DL380,185000.00
+INV-2009,Laptop,Lenovo,ThinkPad X1,62500.00
