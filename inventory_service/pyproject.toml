@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "inventory-service"
+version = "0.1.0"
+description = "Система обліку комп'ютерної техніки (Варіант 13)"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [
+    {name = "Лизун Дарина", email = "daryna.lyzun@lnu.edu.ua"}
+]
+dependencies = []
+
+[tool.setuptools.packages.find]
+where = ["src"]
