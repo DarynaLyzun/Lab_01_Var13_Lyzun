@@ -7,8 +7,8 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 COPY pyproject.toml README.md ./
 COPY src/ ./src/
 
-RUN pip install --no-cache-dir --upgrade pip && \
-    pip install --no-cache-dir .
+RUN python -m pip install --no-cache-dir --upgrade pip && \
+    python -m pip install --no-cache-dir .
 
 EXPOSE 8000
 CMD ["uvicorn", "inventory_service.api:app", "--host", "0.0.0.0", "--port", "8000"]
