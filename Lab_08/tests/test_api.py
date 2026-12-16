@@ -3,7 +3,6 @@
 import asyncio
 from fastapi.testclient import TestClient
 import httpx
-import pytest
 
 from inventory_service.api import app
 from inventory_service.async_client import fetch_parallel_devices
