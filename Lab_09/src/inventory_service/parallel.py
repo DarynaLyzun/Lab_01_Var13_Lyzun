@@ -1,7 +1,7 @@
 """Паралельна та багатопроцесна обробка (ThreadPoolExecutor, ProcessPoolExecutor)."""
 
 from collections import Counter
-from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor
 import csv
 from pathlib import Path
 import threading
