@@ -1,8 +1,9 @@
-"""Паралельна та багатопроцесна обробка (ThreadPoolExecutor, ProcessPoolExecutor)."""
+"""Паралельна та багатопроцесна обробка (Thread, Process, ThreadPoolExecutor, ProcessPoolExecutor)."""
 
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 import csv
+import multiprocessing
 from pathlib import Path
 import threading
 
@@ -54,3 +55,45 @@ def threaded_csv_import(file_paths: list[Path]) -> int:
             with lock:
                 total_rows += cnt
     return total_rows
+
+
+def threaded_count_with_lock(devices: list[dict], num_threads: int = 2) -> int:
+    """Демонстрація threading.Thread + threading.Lock для безпечного підрахунку."""
+    lock = threading.Lock()
+    total = 0
+    chunk_size = max(1, len(devices) // num_threads)
+    chunks = [devices[i : i + chunk_size] for i in range(0, len(devices), chunk_size)]
+
+    def _worker(items: list[dict]) -> None:
+        nonlocal total
+        local_cnt = len(items)
+        with lock:
+            total += local_cnt
+
+    threads = [threading.Thread(target=_worker, args=(c,)) for c in chunks]
+    for t in threads:
+        t.start()
+    for t in threads:
+        t.join()
+    return total
+
+
+def _process_sum_worker(costs: list[float], q: multiprocessing.Queue) -> None:
+    q.put(sum(costs))
+
+
+def multiprocess_sum(devices: list[dict], num_processes: int = 2) -> float:
+    """Демонстрація multiprocessing.Process + Queue."""
+    if not devices:
+        return 0.0
+    costs = [d["cost"] for d in devices]
+    chunk_size = max(1, len(costs) // num_processes)
+    chunks = [costs[i : i + chunk_size] for i in range(0, len(costs), chunk_size)]
+    q: multiprocessing.Queue = multiprocessing.Queue()
+    procs = [multiprocessing.Process(target=_process_sum_worker, args=(c, q)) for c in chunks]
+    for p in procs:
+        p.start()
+    for p in procs:
+        p.join()
+    total = sum(q.get() for _ in procs)
+    return round(total, 2)

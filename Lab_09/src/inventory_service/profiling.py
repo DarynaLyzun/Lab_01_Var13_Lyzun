@@ -1,11 +1,18 @@
-"""Утиліти профілювання: perf_counter, cProfile та tracemalloc."""
+"""Утиліти профілювання: timeit, perf_counter, cProfile та tracemalloc."""
 
 import cProfile
 import io
 import pstats
 import time
+import timeit
 import tracemalloc
 from typing import Any, Callable
+
+
+def benchmark_timeit(fn: Callable[..., Any], *args: Any, repeats: int = 3) -> float:
+    """Вимірює середній час виконання (мс) через модуль timeit."""
+    elapsed_s = timeit.timeit(lambda: fn(*args), number=repeats)
+    return round((elapsed_s / repeats) * 1000, 2)
 
 
 def profile_function(fn: Callable[..., Any], *args: Any) -> dict[str, Any]:

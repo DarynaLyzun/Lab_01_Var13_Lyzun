@@ -1,10 +1,11 @@
-"""Базова та NumPy-векторизована аналітика + кешування з інвалідацією."""
+"""Базова, NumPy-векторизована аналітика та кешування (@lru_cache + інвалідація)."""
 
+from functools import lru_cache
 import random
 import numpy as np
 
 
-def generate_dataset(count: int = 120_000, seed: int = 42) -> list[dict]:
+def generate_dataset(count: int = 100_000, seed: int = 42) -> list[dict]:
     rng = random.Random(seed)
     mfgs = ["Dell", "Lenovo", "HP", "Apple", "HPE"]
     types = ["Laptop", "Monitor", "Printer", "Workstation", "Server"]
@@ -56,42 +57,51 @@ def numpy_analytics(costs: np.ndarray, types: np.ndarray) -> tuple[float, float,
 
 
 class CachedInventoryStats:
-    """Кешування статистики за виробником із явною інвалідацією."""
+    """Кешування статистики за виробником на базі @lru_cache з інвалідацією."""
 
     def __init__(self, devices: list[dict]) -> None:
         self._devices = devices
-        self._cache: dict[str, dict] = {}
+        self._version = 0
+
+        @lru_cache(maxsize=64)
+        def _compute_cached(version: int, key: str) -> dict:
+            _ = version
+            filtered = [d["cost"] for d in self._devices if d["manufacturer"].lower() == key]
+            return {
+                "count": len(filtered),
+                "total": round(sum(filtered), 2),
+                "avg": round(sum(filtered) / len(filtered), 2) if filtered else 0.0,
+            }
+
+        self._compute_cached = _compute_cached
 
     def get_manufacturer_stats(self, manufacturer: str) -> tuple[dict, bool]:
         key = manufacturer.lower()
-        if key in self._cache:
-            return self._cache[key], True
-        filtered = [d["cost"] for d in self._devices if d["manufacturer"].lower() == key]
-        res = {
-            "count": len(filtered),
-            "total": round(sum(filtered), 2),
-            "avg": round(sum(filtered) / len(filtered), 2) if filtered else 0.0,
-        }
-        self._cache[key] = res
-        return res, False
+        before_hits = self._compute_cached.cache_info().hits
+        res = self._compute_cached(self._version, key)
+        after_hits = self._compute_cached.cache_info().hits
+        return res, after_hits > before_hits
+
+    def invalidate_cache(self) -> None:
+        self._version += 1
+        self._compute_cached.cache_clear()
 
     def add_device(self, device: dict) -> None:
         self._devices.append(device)
-        self._cache.pop(device["manufacturer"].lower(), None)
+        self.invalidate_cache()
 
     def update_device_cost(self, inventory_number: str, new_cost: float) -> bool:
         for d in self._devices:
             if d["inventory_number"] == inventory_number:
                 d["cost"] = new_cost
-                self._cache.pop(d["manufacturer"].lower(), None)
+                self.invalidate_cache()
                 return True
         return False
 
     def delete_device(self, inventory_number: str) -> bool:
         for idx, d in enumerate(self._devices):
             if d["inventory_number"] == inventory_number:
-                mfg = d["manufacturer"].lower()
                 del self._devices[idx]
-                self._cache.pop(mfg, None)
+                self.invalidate_cache()
                 return True
         return False

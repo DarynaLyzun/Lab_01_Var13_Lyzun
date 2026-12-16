@@ -2,8 +2,6 @@
 
 from typing import Generic, Protocol, TypeVar
 
-from inventory_service.models import Device
-
 T = TypeVar("T")
 
 
